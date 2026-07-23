@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------
+   Base resets & typography
+--------------------------------------------------- */
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  /* Dark theme is the default look */
+  background: radial-gradient(circle at 50% 0%, #121821 0%, #05070a 60%);
+  color: rgba(255, 255, 255, 0.92);
+}
+
+h1, h2, h3, .font-display {
+  font-family: 'Orbitron', sans-serif;
+}
+
+/* Light theme override (activated by removing the `dark` class on <html>).
+   This is the ONLY place page-level background/text defaults are set —
+   components should avoid hardcoding text-white and instead rely on
+   inheriting this color, or use the `dark:` variant utilities below. */
+html:not(.dark) body {
+  background: radial-gradient(circle at 50% 0%, #f8fafc 0%, #e2e8f0 60%);
+  color: #1e293b; /* slate-800 — dark, readable text on the light background */
+}
+
+/* ---------------------------------------------------
+   Glassmorphism card utility
+--------------------------------------------------- */
+@layer components {
+  /* Light mode: subtle dark-tinted glass on a light page.
+     Dark mode: subtle light-tinted glass on a dark page. */
+  .glass-card {
+    @apply bg-black/[0.04] backdrop-blur-md border border-black/10 shadow-lg rounded-2xl;
+    @apply dark:bg-white/5 dark:border-white/10 dark:shadow-glass;
+  }
+
+  /* Neon headline text. In dark mode this is the bright, glowing neon green.
+     In light mode we swap to a deeper green (neon-greenText) and drop the
+     glow, since a bright glow reads as a blur/haze on a light background
+     rather than a "glow". */
+  .neon-text {
+    @apply text-neon-greenText dark:text-neon-green;
+  }
+  .dark .neon-text {
+    text-shadow: 0 0 6px rgba(57, 255, 20, 0.8), 0 0 20px rgba(57, 255, 20, 0.4);
+  }
+
+  .neon-btn {
+    @apply px-6 py-3 rounded-xl font-display font-semibold tracking-wide
+           transition-all duration-300 ease-out active:scale-95
+           bg-neon-greenText/10 border border-neon-greenText text-neon-greenText
+           hover:bg-neon-greenText hover:text-white
+           dark:bg-neon-green/10 dark:border-neon-green dark:text-neon-green
+           dark:hover:bg-neon-green dark:hover:text-bgdark-900 dark:hover:shadow-neon;
+  }
+}
+
+/* ---------------------------------------------------
+   Custom scrollbar (used in leaderboard panel)
+--------------------------------------------------- */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(57, 255, 20, 0.4);
+  border-radius: 10px;
+}
